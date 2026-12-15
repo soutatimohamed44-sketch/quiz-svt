@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz SVT 2ème Bac — La Réplication de l'ADN | Pr. Soutati</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- QRCode.js via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#0f2942',
+              900: '#091b2e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- En-tête principal avec identité Pr. Soutati — SVT -->
+  <header class="bg-gradient-to-r from-navy-900 via-navy-800 to-teal-900 text-white shadow-lg border-b border-teal-700/40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <!-- Identité et Titre -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-teal-500/20 border border-teal-400/40 flex items-center justify-center shrink-0 shadow-inner">
+            <!-- Icône ADN SVG -->
+            <svg class="w-7 h-7 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 15c6.667-6 13.333 0 20-6" />
+              <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" />
+              <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" />
+              <path d="m17 6-2.5-2.5" />
+              <path d="m14 8-1-1" />
+              <path d="m7 18 2.5 2.5" />
+              <path d="m3.5 14.5.5.5" />
+              <path d="m20 9 .5.5" />
+              <path d="m6.5 12.5 1 1" />
+              <path d="m16.5 10.5 1 1" />
+              <path d="m10 16 1.5 1.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-500/25 text-teal-200 border border-teal-400/30">
+                Pr. Soutati — SVT
+              </span>
+              <span class="text-xs font-medium text-slate-300">2ème Bac Sciences</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white mt-1">
+              Quiz Interactif : La Réplication de l'ADN
+            </h1>
+          </div>
+        </div>
+
+        <!-- Badge WhatsApp discret et Navigation -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:justify-end">
+          <a href="https://wa.me/212644500426" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-100 text-xs sm:text-sm font-medium transition-all"
+             title="Contacter Pr. Soutati sur WhatsApp">
+            <svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>0644500426</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Onglets principaux : Quiz Élève vs Partager / Code QR -->
+      <nav class="flex gap-2 mt-4 pt-3 border-t border-white/10" aria-label="Navigation principale">
+        <button id="tab-quiz-btn" type="button"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-teal-500 text-white shadow-sm transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Espace Quiz (Élèves)</span>
+        </button>
+        <button id="tab-qr-btn" type="button"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20 text-teal-100 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+          <span>Partager / Code QR</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteneur Principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Message Toast (remplace alert) -->
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-teal-500/40 flex items-center gap-3 text-sm font-medium transition-all">
+      <span class="w-2.5 h-2.5 rounded-full bg-teal-400 shrink-0"></span>
+      <span id="toast-message">Action effectuée</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1 : ESPACE QUIZ                                   -->
+    <!-- ========================================================= -->
+    <section id="section-quiz" class="space-y-6">
+
+      <!-- ÉCRAN D'ACCUEIL DU QUIZ -->
+      <div id="start-screen" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-2">
+                Unité : Information Génétique
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">
+                Testez vos connaissances sur la réplication de l'ADN
+              </h2>
+              <p class="text-slate-600 text-sm sm:text-base mt-1.5">
+                10 questions ciblées conformes au programme de 2ème Bac SVT (enzymes, polarité des brins, fragments d'Okazaki et cycle cellulaire).
+              </p>
+            </div>
+          </div>
+
+          <!-- Schéma SVG pédagogique de la fourche de réplication -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Schéma de référence : Fourche de réplication</span>
+              <span class="text-xs font-medium text-teal-700">Sens 5' &rarr; 3'</span>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 680 215" class="w-full h-auto min-w-[480px]" role="img" aria-label="Schéma de la fourche de réplication de l'ADN">
+                <!-- Fond quadrillé léger -->
+                <rect x="0" y="0" width="680" height="215" rx="12" fill="#f8fafc" />
+
+                <!-- Brin parental supérieur (3' -> 5') -->
+                <path d="M 30 45 L 330 45 Q 380 45 415 92 L 645 92" fill="none" stroke="#0f2942" stroke-width="5" stroke-linecap="round" />
+                <text x="14" y="49" font-size="13" font-weight="700" fill="#0f2942">3'</text>
+                <text x="652" y="96" font-size="13" font-weight="700" fill="#0f2942">5'</text>
+
+                <!-- Brin parental inférieur (5' -> 3') -->
+                <path d="M 30 175 L 330 175 Q 380 175 415 128 L 645 128" fill="none" stroke="#0f2942" stroke-width="5" stroke-linecap="round" />
+                <text x="14" y="179" font-size="13" font-weight="700" fill="#0f2942">5'</text>
+                <text x="652" y="132" font-size="13" font-weight="700" fill="#0f2942">3'</text>
+
+                <!-- Liaisons hydrogène dans la partie double hélice -->
+                <g stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3">
+                  <line x1="435" y1="95" x2="435" y2="125" />
+                  <line x1="460" y1="95" x2="460" y2="125" />
+                  <line x1="485" y1="95" x2="485" y2="125" />
+                  <line x1="510" y1="95" x2="510" y2="125" />
+                  <line x1="535" y1="95" x2="535" y2="125" />
+                  <line x1="560" y1="95" x2="560" y2="125" />
+                  <line x1="585" y1="95" x2="585" y2="125" />
+                  <line x1="610" y1="95" x2="610" y2="125" />
+                  <line x1="635" y1="95" x2="635" y2="125" />
+                </g>
+                <text x="535" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Liaisons hydrogène</text>
+
+                <!-- Enzyme Hélicase (triangle/coin jaune-ambre) -->
+                <polygon points="382,110 418,88 418,132" fill="#f59e0b" stroke="#b45309" stroke-width="2" />
+                <text x="415" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Hélicase</text>
+                <line x1="412" y1="73" x2="406" y2="90" stroke="#b45309" stroke-width="1.5" />
+
+                <!-- Brin continu / précoce (néoformé 5' -> 3' en haut) -->
+                <line x1="40" y1="62" x2="355" y2="62" stroke="#0d9488" stroke-width="4.5" stroke-linecap="round" />
+                <polygon points="364,62 353,56 353,68" fill="#0d9488" />
+                <text x="20" y="66" font-size="12" font-weight="700" fill="#0d9488">5'</text>
+                <text x="369" y="66" font-size="12" font-weight="700" fill="#0d9488">3'</text>
+                <rect x="115" y="14" width="165" height="22" rx="6" fill="#ccfbf1" stroke="#5eead4" />
+                <text x="197" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Brin continu (précoce)</text>
+
+                <!-- ADN Polymérase sur brin continu -->
+                <ellipse cx="332" cy="62" rx="18" ry="11" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5" />
+                <text x="332" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Pol</text>
+
+                <!-- Brin discontinu / retardé (Fragments d'Okazaki 5' -> 3' vers la gauche) -->
+                <!-- Fragment 1 -->
+                <line x1="130" y1="158" x2="45" y2="158" stroke="#e11d48" stroke-width="4.5" stroke-linecap="round" />
+                <polygon points="37,158 48,152 48,164" fill="#e11d48" />
+                <!-- Fragment 2 -->
+                <line x1="240" y1="158" x2="155" y2="158" stroke="#e11d48" stroke-width="4.5" stroke-linecap="round" />
+                <polygon points="147,158 158,152 158,164" fill="#e11d48" />
+                <!-- Fragment 3 -->
+                <line x1="350" y1="158" x2="265" y2="158" stroke="#e11d48" stroke-width="4.5" stroke-linecap="round" />
+                <polygon points="257,158 268,152 268,164" fill="#e11d48" />
+
+                <!-- ADN Polymérase sur fragment 3 -->
+                <ellipse cx="282" cy="158" rx="18" ry="11" fill="#f43f5e" stroke="#be123c" stroke-width="1.5" />
+                <text x="282" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Pol</text>
+
+                <rect x="85" y="186" width="245" height="22" rx="6" fill="#ffe4e6" stroke="#fda4af" />
+                <text x="207" y="201" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">Brin discontinu (Fragments d'Okazaki)</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Champ Nom de l'élève + Bouton Démarrer -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-2">
+            <div class="sm:col-span-2">
+              <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Nom et Prénom de l'élève <span class="text-slate-400 font-normal">(optionnel)</span>
+              </label>
+              <input type="text" id="student-name" placeholder="Ex : Yasmine El Amrani — 2Bac PC"
+                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none text-slate-800 bg-white transition-all" />
+            </div>
+            <button id="start-quiz-btn" type="button"
+                    class="w-full py-3.5 px-6 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-teal-600/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
+              <span>Commencer le Quiz</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÉCRAN DES QUESTIONS -->
+      <div id="question-screen" class="hidden space-y-5">
+        <!-- Barre de progression -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+          <div class="flex items-center justify-between text-sm font-semibold mb-2">
+            <span id="question-counter" class="text-navy-900">Question 1 / 10</span>
+            <span id="live-score-badge" class="px-3 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-xs font-bold">
+              Score : 0
+            </span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <!-- Carte de la Question -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+          <div>
+            <span id="question-topic" class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full mb-3">
+              Thème
+            </span>
+            <h3 id="question-text" class="text-lg sm:text-xl font-bold text-navy-900 leading-snug">
+              Chargement de la question...
+            </h3>
+          </div>
+
+          <!-- Options de réponse -->
+          <div id="options-container" class="space-y-3">
+            <!-- Généré dynamiquement par JS -->
+          </div>
+
+          <!-- Boîte d'explication pédagogique (affichée après réponse) -->
+          <div id="explanation-box" class="hidden rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed transition-all">
+            <div class="flex items-start gap-3">
+              <div id="explanation-icon" class="mt-0.5 shrink-0"></div>
+              <div>
+                <p id="explanation-title" class="font-bold text-base mb-1"></p>
+                <p id="explanation-text" class="text-slate-700"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bouton Question Suivante -->
+          <div class="flex justify-end pt-2">
+            <button id="next-question-btn" type="button"
+                    class="hidden px-6 py-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm sm:text-base shadow-md items-center gap-2 transition-all cursor-pointer">
+              <span id="next-btn-label">Question suivante</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÉCRAN DES RÉSULTATS -->
+      <div id="result-screen" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 text-center space-y-6">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-teal-50 border-2 border-teal-200 text-teal-600 mx-auto">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+          </div>
+
+          <div>
+            <p id="result-student-greeting" class="text-sm font-bold uppercase tracking-wider text-teal-700 mb-1">
+              Résultat du Quiz SVT
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900">
+              <span id="final-score">0</span> / 10
+              <span id="final-percentage" class="text-lg sm:text-xl font-bold text-teal-600 ml-1">(0%)</span>
+            </h2>
+            <p id="result-feedback" class="text-slate-600 max-w-xl mx-auto mt-2 text-sm sm:text-base">
+              Commentaire pédagogique
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button id="restart-quiz-btn" type="button"
+                    class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm sm:text-base shadow-md shadow-teal-600/20 inline-flex items-center gap-2 transition-all cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Recommencer le Quiz</span>
+            </button>
+            <button id="go-qr-from-result-btn" type="button"
+                    class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold text-sm sm:text-base inline-flex items-center gap-2 transition-all cursor-pointer">
+              <span>Afficher le Code QR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Récapitulatif détaillé des réponses -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+          <h3 class="text-lg font-extrabold text-navy-900 border-b border-slate-100 pb-3">
+            Correction détaillée des 10 questions
+          </h3>
+          <div id="review-list" class="space-y-4">
+            <!-- Généré dynamiquement -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2 : PARTAGER / GÉNÉRATEUR DE CODE QR              -->
+    <!-- ========================================================= -->
+    <section id="section-qr" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+        <div class="border-b border-slate-100 pb-5 mb-6">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-2">
+            Espace Enseignant — Pr. Soutati
+          </span>
+          <h2 class="text-2xl font-extrabold text-navy-900">
+            Générateur de Code QR pour vos élèves
+          </h2>
+          <p class="text-slate-600 text-sm mt-1">
+            Collez le lien de votre quiz hébergé (Netlify, GitHub Pages, Tiiny.host...) pour mettre à jour instantanément le code QR à projeter en classe ou imprimer sur vos fiches de révision.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Colonne Gauche : Configuration du lien et actions -->
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <label for="qr-url-input" class="block text-sm font-bold text-navy-900 mb-1.5">
+                Lien URL du Quiz à encoder :
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input type="url" id="qr-url-input"
+                       placeholder="https://pr-soutati-svt.netlify.app"
+                       class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm text-slate-800 bg-slate-50 focus:bg-white transition-all" />
+                <button id="update-qr-btn" type="button"
+                        class="px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition-all shrink-0 cursor-pointer">
+                  Mettre à jour
+                </button>
+              </div>
+              <p id="local-file-hint" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-2.5">
+                <strong>Astuce :</strong> Vous ouvrez actuellement ce fichier en local (<code class="font-mono">file://</code>). Hébergez ce fichier HTML gratuitement sur <strong>Tiiny.host</strong> ou <strong>Netlify Drop</strong>, puis collez le lien ci-dessus pour que vos élèves puissent le scanner depuis leur téléphone.
+              </p>
+            </div>
+
+            <!-- Boutons Télécharger et Imprimer -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button id="download-qr-btn" type="button"
+                      class="w-full py-3.5 px-4 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Télécharger le QR Code (PNG)</span>
+              </button>
+
+              <button id="print-qr-btn" type="button"
+                      class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                <span>Imprimer la fiche QR</span>
+              </button>
+            </div>
+
+            <!-- Copier le lien -->
+            <div class="pt-1">
+              <button id="copy-link-btn" type="button"
+                      class="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copier le lien du Quiz</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Colonne Droite : Aperçu de la Fiche QR -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div id="qr-card-preview" class="w-full max-w-xs bg-gradient-to-b from-slate-50 to-white rounded-3xl border-2 border-teal-600/30 p-6 text-center shadow-md space-y-4">
+              <div class="space-y-1">
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-navy-900 text-teal-300">
+                  Pr. Soutati — SVT
+                </span>
+                <h3 class="text-base font-extrabold text-navy-900 pt-1">
+                  Scannez pour accéder au Quiz :
+                </h3>
+                <p class="text-xs font-semibold text-teal-700">
+                  La Réplication de l'ADN (2ème Bac)
+                </p>
+              </div>
+
+              <!-- Conteneur du QR Code généré -->
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 inline-flex items-center justify-center shadow-inner mx-auto">
+                <div id="qrcode-container"></div>
+              </div>
+
+              <div class="pt-1 border-t border-slate-100">
+                <p class="text-xs text-slate-500 font-medium">Contact WhatsApp SVT :</p>
+                <p class="text-sm font-extrabold text-navy-900 tracking-wide mt-0.5">0644500426</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    <p>
+      <strong class="text-navy-900">Pr. Soutati — SVT</strong> • Programme 2ème Bac Sciences • WhatsApp : <span class="font-semibold text-teal-700">0644500426</span>
+    </p>
+  </footer>
+
+  <!-- Script applicatif complet -->
+  <script>
+    // =========================================================================
+    // 1. BANQUE DE QUESTIONS (10 QCM 2ÈME BAC SVT - RÉPLICATION DE L'ADN)
+    // =========================================================================
+    const quizQuestions = [
+      {
+        topic: "Cycle cellulaire",
+        question: "À quel moment précis du cycle cellulaire s'effectue la réplication de l'ADN ?",
+        options: [
+          "Pendant la prophase de la mitose",
+          "Pendant la phase S (synthèse) de l'interphase",
+          "Pendant la phase G1 de l'interphase",
+          "Pendant la télophase de la mitose"
+        ],
+        correctIndex: 1,
+        explanation: "La réplication (duplication) de l'ADN a lieu exclusivement durant la phase S de l'interphase, permettant de doubler la quantité d'ADN (de 2q à 4q) avant la division cellulaire."
+      },
+      {
+        topic: "Modèle de réplication",
+        question: "Pourquoi qualifie-t-on le mécanisme de réplication de l'ADN de « semi-conservatif » ?",
+        options: [
+          "Parce que seule la moitié de la molécule d'ADN est copiée",
+          "Parce que chaque molécule d'ADN fille conserve un brin parental et possède un brin néoformé",
+          "Parce qu'une molécule fille est 100 % parentale et l'autre 100 % nouvelle",
+          "Parce que l'ADN est conservé uniquement dans le cytoplasme"
+        ],
+        correctIndex: 1,
+        explanation: "Selon le modèle semi-conservatif (démontré par Meselson et Stahl), chaque brin parental sert de matrice pour synthétiser un brin complémentaire nouveau. Chaque molécule fille contient donc 1 brin ancien et 1 brin néoformé."
+      },
+      {
+        topic: "Action enzymatique : Hélicase",
+        question: "Quel est le rôle principal de l'enzyme hélicase au niveau de l'œil de réplication ?",
+        options: [
+          "Relier les fragments d'Okazaki entre eux",
+          "Ajouter les nucléotides libres sur le brin matrice",
+          "Ouvrir la double hélice en rompant les liaisons hydrogène entre les bases azotées",
+          "Corriger les erreurs d'appariement des nucléotides"
+        ],
+        correctIndex: 2,
+        explanation: "L'hélicase déroule et sépare les deux brins complémentaires de la molécule d'ADN parentale en cassant les liaisons hydrogène faibles entre les bases (A=T et C≡G)."
+      },
+      {
+        topic: "Structure de l'ADN",
+        question: "Les deux brins d'une molécule d'ADN sont orientés en sens opposés (l'un de 3' vers 5' et l'autre de 5' vers 3'). Comment qualifie-t-on cette disposition ?",
+        options: [
+          "Semblables",
+          "Antiparallèles",
+          "Discontinus",
+          "Asymétriques"
+        ],
+        correctIndex: 1,
+        explanation: "Les deux brins de la double hélice d'ADN sont antiparallèles : leurs extrémités 5' phosphate et 3' OH sont inversées l'une par rapport à l'autre."
+      },
+      {
+        topic: "ADN Polymérase",
+        question: "Dans quel sens l'enzyme ADN polymérase assure-t-elle obligatoirement la synthèse d'un nouveau brin d'ADN ?",
+        options: [
+          "Uniquement de 3' vers 5'",
+          "Uniquement de 5' vers 3'",
+          "Dans les deux sens (5' → 3' et 3' → 5')",
+          "De manière aléatoire selon les bases azotées"
+        ],
+        correctIndex: 1,
+        explanation: "L'ADN polymérase ne peut ajouter de nouveaux désoxyribonucléotides que sur l'extrémité 3'-OH libre du brin en cours d'élongation : la synthèse s'effectue donc toujours dans le sens 5' → 3'."
+      },
+      {
+        topic: "Brin continu (précoce)",
+        question: "Comment s'effectue la synthèse du brin néoformé face au brin matrice orienté de 3' vers 5' ?",
+        options: [
+          "De manière continue dans le sens de progression de la fourche de réplication (brin précoce)",
+          "Sous forme de courts fragments discontinus",
+          "Sans intervention de l'ADN polymérase",
+          "En sens inverse de la fourche de réplication"
+        ],
+        correctIndex: 0,
+        explanation: "Face au brin matrice 3' → 5', le brin complémentaire est synthétisé de 5' → 3' dans le même sens que l'ouverture de la fourche : la synthèse est continue (brin continu ou précoce)."
+      },
+      {
+        topic: "Brin discontinu (retardé)",
+        question: "Pourquoi la synthèse du brin néoformé face au brin matrice 5' → 3' est-elle discontinue ?",
+        options: [
+          "Parce que l'hélicase bloque l'ADN polymérase sur ce brin",
+          "Parce qu'il manque des nucléotides libres dans le noyau",
+          "Parce que l'ADN polymérase doit synthétiser de 5' vers 3', soit dans le sens opposé à l'ouverture de la fourche",
+          "Parce que ce brin ne contient pas de bases azotées"
+        ],
+        correctIndex: 2,
+        explanation: "Comme les brins sont antiparallèles et que l'ADN polymérase ne travaille que dans le sens 5' → 3', elle doit synthétiser ce brin en reculant par rapport à l'avancée de la fourche, d'où une synthèse par petits tronçons."
+      },
+      {
+        topic: "Fragments d'Okazaki",
+        question: "Comment appelle-t-on les courts segments d'ADN synthétisés sur le brin retardé (discontinu) ?",
+        options: [
+          "Les nucléosomes",
+          "Les fragments d'Okazaki",
+          "Les chromatides sœurs",
+          "Les centromères"
+        ],
+        correctIndex: 1,
+        explanation: "Les petits segments d'ADN formés de manière discontinue (toujours dans le sens 5' → 3') le long du brin retardé sont appelés fragments d'Okazaki."
+      },
+      {
+        topic: "Action enzymatique : ADN Ligase",
+        question: "Quelle enzyme intervient à la fin de la réplication pour souder les fragments d'Okazaki entre eux ?",
+        options: [
+          "L'hélicase",
+          "L'ARN polymérase",
+          "L'ADN ligase",
+          "L'amylase"
+        ],
+        correctIndex: 2,
+        explanation: "L'ADN ligase catalyse la formation de liaisons phosphodiester entre les différents fragments d'Okazaki afin d'obtenir un brin d'ADN continu et intact."
+      },
+      {
+        topic: "Complémentarité des bases",
+        question: "Si la séquence d'un brin matrice d'ADN est 3' - T A C G G A - 5', quelle sera la séquence du brin néoformé ?",
+        options: [
+          "5' - A T G C C T - 3'",
+          "3' - A T G C C T - 5'",
+          "5' - U A C G G A - 3'",
+          "5' - T A C G G A - 3'"
+        ],
+        correctIndex: 0,
+        explanation: "En respectant l'antiparallélisme (5' face à 3') et la complémentarité des bases de l'ADN (A avec T, et C avec G), le brin néoformé est : 5' - A T G C C T - 3'."
+      }
+    ];
+
+    // =========================================================================
+    // 2. ÉTAT DE L'APPLICATION
+    // =========================================================================
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let studentName = "";
+    let hasAnsweredCurrent = false;
+    let userAnswers = []; // Stocke { questionIndex, selectedIndex, isCorrect }
+    let qrCodeInstance = null;
+
+    // =========================================================================
+    // 3. RÉFÉRENCES DOM
+    // =========================================================================
+    const tabQuizBtn = document.getElementById("tab-quiz-btn");
+    const tabQrBtn = document.getElementById("tab-qr-btn");
+    const sectionQuiz = document.getElementById("section-quiz");
+    const sectionQr = document.getElementById("section-qr");
+
+    const startScreen = document.getElementById("start-screen");
+    const questionScreen = document.getElementById("question-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const studentNameInput = document.getElementById("student-name");
+    const startQuizBtn = document.getElementById("start-quiz-btn");
+
+    const questionCounter = document.getElementById("question-counter");
+    const liveScoreBadge = document.getElementById("live-score-badge");
+    const progressBar = document.getElementById("progress-bar");
+    const questionTopic = document.getElementById("question-topic");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+
+    const explanationBox = document.getElementById("explanation-box");
+    const explanationIcon = document.getElementById("explanation-icon");
+    const explanationTitle = document.getElementById("explanation-title");
+    const explanationText = document.getElementById("explanation-text");
+    const nextQuestionBtn = document.getElementById("next-question-btn");
+    const nextBtnLabel = document.getElementById("next-btn-label");
+
+    const resultStudentGreeting = document.getElementById("result-student-greeting");
+    const finalScoreEl = document.getElementById("final-score");
+    const finalPercentageEl = document.getElementById("final-percentage");
+    const resultFeedbackEl = document.getElementById("result-feedback");
+    const reviewListEl = document.getElementById("review-list");
+    const restartQuizBtn = document.getElementById("restart-quiz-btn");
+    const goQrFromResultBtn = document.getElementById("go-qr-from-result-btn");
+
+    // Éléments QR Code
+    const qrUrlInput = document.getElementById("qr-url-input");
+    const updateQrBtn = document.getElementById("update-qr-btn");
+    const downloadQrBtn = document.getElementById("download-qr-btn");
+    const printQrBtn = document.getElementById("print-qr-btn");
+    const copyLinkBtn = document.getElementById("copy-link-btn");
+    const qrcodeContainer = document.getElementById("qrcode-container");
+    const localFileHint = document.getElementById("local-file-hint");
+
+    // Toast
+    const toastBox = document.getElementById("toast-box");
+    const toastMessage = document.getElementById("toast-message");
+    let toastTimeout = null;
+
+    // =========================================================================
+    // 4. FONCTIONS UTILITAIRES & NAVIGATION
+    // =========================================================================
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toastBox.classList.remove("hidden");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBox.classList.add("hidden");
+      }, 3200);
+    }
+
+    function switchTab(target) {
+      if (target === "quiz") {
+        sectionQuiz.classList.remove("hidden");
+        sectionQr.classList.add("hidden");
+
+        tabQuizBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-teal-500 text-white shadow-sm transition-all cursor-pointer";
+        tabQrBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20 text-teal-100 transition-all cursor-pointer";
+      } else {
+        sectionQuiz.classList.add("hidden");
+        sectionQr.classList.remove("hidden");
+
+        tabQrBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-teal-500 text-white shadow-sm transition-all cursor-pointer";
+        tabQuizBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20 text-teal-100 transition-all cursor-pointer";
+
+        // S'assurer que le QR code est généré à l'ouverture de l'onglet
+        generateQRCode(qrUrlInput.value.trim() || window.location.href);
+      }
+    }
+
+    tabQuizBtn.addEventListener("click", () => switchTab("quiz"));
+    tabQrBtn.addEventListener("click", () => switchTab("qr"));
+    goQrFromResultBtn.addEventListener("click", () => switchTab("qr"));
+
+    // =========================================================================
+    // 5. LOGIQUE DU QUIZ INTERACTIF
+    // =========================================================================
+    function startQuiz() {
+      studentName = studentNameInput.value.trim();
+      currentQuestionIndex = 0;
+      score = 0;
+      userAnswers = [];
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      questionScreen.classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      hasAnsweredCurrent = false;
+      const q = quizQuestions[currentQuestionIndex];
+      const total = quizQuestions.length;
+
+      // Mise à jour en-tête et progression
+      questionCounter.textContent = `Question ${currentQuestionIndex + 1} / ${total}`;
+      liveScoreBadge.textContent = `Score : ${score}`;
+      progressBar.style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+
+      questionTopic.textContent = q.topic;
+      questionText.textContent = q.question;
+
+      // Réinitialiser explication et bouton suivant
+      explanationBox.classList.add("hidden");
+      nextQuestionBtn.classList.add("hidden");
+      nextQuestionBtn.classList.remove("inline-flex");
+
+      // Générer les boutons d'options
+      optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((optionText, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition-all flex items-center gap-3.5 group cursor-pointer";
+        btn.dataset.index = index;
+
+        btn.innerHTML = `
+          <span class="option-letter w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-teal-600 group-hover:text-white text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 transition-colors">
+            ${letters[index]}
+          </span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 flex-1">${optionText}</span>
+          <span class="option-status shrink-0"></span>
+        `;
+
+        btn.addEventListener("click", () => handleAnswerSelect(index));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswerSelect(selectedIndex) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+
+      const q = quizQuestions[currentQuestionIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+
+      if (isCorrect) {
+        score++;
+        liveScoreBadge.textContent = `Score : ${score}`;
+      }
+
+      userAnswers.push({
+        questionIndex: currentQuestionIndex,
+        selectedIndex,
+        isCorrect
+      });
+
+      // Appliquer le retour visuel sur toutes les options
+      const allButtons = optionsContainer.querySelectorAll(".option-btn");
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:border-teal-500", "hover:bg-teal-50/40", "cursor-pointer");
+        btn.classList.add("cursor-default");
+
+        const letterSpan = btn.querySelector(".option-letter");
+        const statusSpan = btn.querySelector(".option-status");
+
+        if (idx === q.correctIndex) {
+          // Bonne réponse en vert
+          btn.classList.remove("border-slate-200");
+          btn.classList.add("border-emerald-500", "bg-emerald-50/80");
+          letterSpan.classList.remove("bg-slate-100", "text-slate-700");
+          letterSpan.classList.add("bg-emerald-600", "text-white");
+          statusSpan.innerHTML = `
+            <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          `;
+        } else if (idx === selectedIndex && !isCorrect) {
+          // Mauvaise réponse choisie en rouge
+          btn.classList.remove("border-slate-200");
+          btn.classList.add("border-rose-500", "bg-rose-50/80");
+          letterSpan.classList.remove("bg-slate-100", "text-slate-700");
+          letterSpan.classList.add("bg-rose-600", "text-white");
+          statusSpan.innerHTML = `
+            <svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          `;
+        } else {
+          btn.classList.add("opacity-60");
+        }
+      });
+
+      // Afficher la boîte d'explication pédagogique
+      explanationBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+      if (isCorrect) {
+        explanationBox.classList.add("bg-emerald-50/90", "border-emerald-200");
+        explanationTitle.textContent = "Excellente réponse !";
+        explanationTitle.className = "font-bold text-base mb-1 text-emerald-800";
+        explanationIcon.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+        `;
+      } else {
+        explanationBox.classList.add("bg-rose-50/90", "border-rose-200");
+        explanationTitle.textContent = "Réponse incorrecte — Voici l'explication :";
+        explanationTitle.className = "font-bold text-base mb-1 text-rose-800";
+        explanationIcon.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+        `;
+      }
+      explanationText.textContent = q.explanation;
+
+      // Afficher bouton suivant ou voir résultats
+      if (currentQuestionIndex < quizQuestions.length - 1) {
+        nextBtnLabel.textContent = "Question suivante";
+      } else {
+        nextBtnLabel.textContent = "Voir mon score final";
+      }
+      nextQuestionBtn.classList.remove("hidden");
+      nextQuestionBtn.classList.add("inline-flex");
+    }
+
+    function goToNextStep() {
+      if (currentQuestionIndex < quizQuestions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      questionScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const total = quizQuestions.length;
+      const percentage = Math.round((score / total) * 100);
+
+      resultStudentGreeting.textContent = studentName
+        ? `Bilan de : ${studentName}`
+        : "Bilan du Quiz SVT — 2ème Bac";
+
+      finalScoreEl.textContent = score;
+      finalPercentageEl.textContent = `(${percentage}%)`;
+
+      if (score >= 9) {
+        resultFeedbackEl.textContent =
+          "Félicitations ! Vous maîtrisez parfaitement le mécanisme de la réplication de l'ADN. Vous êtes prêt(e) pour l'examen national du Bac !";
+      } else if (score >= 7) {
+        resultFeedbackEl.textContent =
+          "Très bon travail ! Les notions essentielles (enzymes et polarité des brins) sont bien acquises. Relisez les points manqués ci-dessous pour viser le 10/10.";
+      } else if (score >= 5) {
+        resultFeedbackEl.textContent =
+          "Résultat encourageant, mais quelques notions méritent d'être consolidées (sens 5' → 3', fragments d'Okazaki). Consultez la correction détaillée ci-dessous.";
+      } else {
+        resultFeedbackEl.textContent =
+          "Ne vous découragez pas ! Prenez le temps de bien relire chaque explication ci-dessous, puis recommencez le quiz pour progresser.";
+      }
+
+      // Générer la liste de révision
+      reviewListEl.innerHTML = "";
+      userAnswers.forEach((ans, i) => {
+        const q = quizQuestions[ans.questionIndex];
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-2xl border ${
+          ans.isCorrect
+            ? "bg-emerald-50/50 border-emerald-200"
+            : "bg-rose-50/50 border-rose-200"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-bold text-sm sm:text-base text-navy-900">
+              ${i + 1}. ${q.question}
+            </p>
+            <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${
+              ans.isCorrect
+                ? "bg-emerald-100 text-emerald-800"
+                : "bg-rose-100 text-rose-800"
+            }">
+              ${ans.isCorrect ? "Correct" : "À revoir"}
+            </span>
+          </div>
+          <div class="mt-2 text-xs sm:text-sm space-y-1">
+            ${
+              !ans.isCorrect
+                ? `<p class="text-rose-700"><strong>Votre réponse :</strong> ${q.options[ans.selectedIndex]}</p>`
+                : ""
+            }
+            <p class="text-emerald-800"><strong>Bonne réponse :</strong> ${q.options[q.correctIndex]}</p>
+            <p class="text-slate-600 pt-1">${q.explanation}</p>
+          </div>
+        `;
+        reviewListEl.appendChild(card);
+      });
+    }
+
+    startQuizBtn.addEventListener("click", startQuiz);
+    nextQuestionBtn.addEventListener("click", goToNextStep);
+    restartQuizBtn.addEventListener("click", () => {
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    });
+
+    // =========================================================================
+    // 6. GÉNÉRATEUR DE CODE QR, TÉLÉCHARGEMENT PNG & IMPRESSION
+    // =========================================================================
+    function generateQRCode(urlText) {
+      const targetUrl = urlText && urlText.trim() !== "" ? urlText.trim() : window.location.href;
+      qrcodeContainer.innerHTML = "";
+
+      try {
+        qrCodeInstance = new QRCode(qrcodeContainer, {
+          text: targetUrl,
+          width: 190,
+          height: 190,
+          colorDark: "#091b2e",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } catch (error) {
+        console.error("Erreur génération QR Code:", error);
+        showToast("Impossible de générer le QR Code pour ce lien.");
+      }
+    }
+
+    function initQRSection() {
+      const currentUrl = window.location.href;
+      qrUrlInput.value = currentUrl;
+
+      if (currentUrl.startsWith("file://") || currentUrl.startsWith("about:") || currentUrl.startsWith("blob:")) {
+        localFileHint.classList.remove("hidden");
+      }
+
+      generateQRCode(currentUrl);
+    }
+
+    updateQrBtn.addEventListener("click", () => {
+      const val = qrUrlInput.value.trim();
+      if (!val) {
+        showToast("Veuillez saisir une adresse URL valide.");
+        return;
+      }
+      generateQRCode(val);
+      showToast("Code QR mis à jour avec succès !");
+    });
+
+    qrUrlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        updateQrBtn.click();
+      }
+    });
+
+    // Téléchargement PNG propre avec cadre Pr. Soutati — SVT
+    downloadQrBtn.addEventListener("click", () => {
+      const qrCanvas = qrcodeContainer.querySelector("canvas");
+      const qrImg = qrcodeContainer.querySelector("img");
+
+      if (!qrCanvas && !qrImg) {
+        showToast("Veuillez d'abord générer le code QR.");
+        return;
+      }
+
+      try {
+        // Créer un canvas haute résolution avec branding Pr. Soutati
+        const exportCanvas = document.createElement("canvas");
+        exportCanvas.width = 440;
+        exportCanvas.height = 540;
+        const ctx = exportCanvas.getContext("2d");
+
+        // Fond blanc arrondi
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+        // Bordure extérieure
+        ctx.strokeStyle = "#0d9488";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(12, 12, exportCanvas.width - 24, exportCanvas.height - 24);
+
+        // Bandeau haut
+        ctx.fillStyle = "#091b2e";
+        ctx.fillRect(12, 12, exportCanvas.width - 24, 72);
+
+        ctx.fillStyle = "#5eead4";
+        ctx.font = "bold 22px Inter, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Pr. Soutati — SVT", exportCanvas.width / 2, 56);
+
+        // Titre du quiz
+        ctx.fillStyle = "#091b2e";
+        ctx.font = "bold 19px Inter, Arial, sans-serif";
+        ctx.fillText("Quiz : La Réplication de l'ADN", exportCanvas.width / 2, 122);
+
+        ctx.fillStyle = "#0f766e";
+        ctx.font = "600 15px Inter, Arial, sans-serif";
+        ctx.fillText("Niveau : 2ème Bac Sciences", exportCanvas.width / 2, 148);
+
+        // Dessiner le QR Code au centre
+        const qrSize = 260;
+        const qrX = (exportCanvas.width - qrSize) / 2;
+        const qrY = 175;
+
+        if (qrCanvas) {
+          ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+        } else if (qrImg) {
+          ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
+        }
+
+        // Bas de fiche : WhatsApp
+        ctx.fillStyle = "#475569";
+        ctx.font = "600 14px Inter, Arial, sans-serif";
+        ctx.fillText("Scannez avec l'appareil photo de votre téléphone", exportCanvas.width / 2, 468);
+
+        ctx.fillStyle = "#091b2e";
+        ctx.font = "bold 17px Inter, Arial, sans-serif";
+        ctx.fillText("WhatsApp SVT : 0644500426", exportCanvas.width / 2, 498);
+
+        // Déclencher le téléchargement
+        const link = document.createElement("a");
+        link.download = "QR_Quiz_Replication_ADN_Pr_Soutati.png";
+        link.href = exportCanvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        showToast("Image PNG du Code QR téléchargée !");
+      } catch (err) {
+        console.error("Erreur lors de l'export PNG:", err);
+        showToast("Erreur lors du téléchargement du QR Code.");
+      }
+    });
+
+    // Impression d'une fiche QR propre
+    printQrBtn.addEventListener("click", () => {
+      const qrCanvas = qrcodeContainer.querySelector("canvas");
+      const qrImg = qrcodeContainer.querySelector("img");
+      let qrDataUrl = "";
+
+      if (qrCanvas) {
+        qrDataUrl = qrCanvas.toDataURL("image/png");
+      } else if (qrImg && qrImg.src) {
+        qrDataUrl = qrImg.src;
+      }
+
+      if (!qrDataUrl) {
+        showToast("Le Code QR n'est pas encore prêt.");
+        return;
+      }
+
+      const encodedUrl = qrUrlInput.value.trim() || window.location.href;
+      const printWindow = window.open("", "_blank", "width=700,height=800");
+      if (!printWindow) {
+        showToast("Veuillez autoriser l'ouverture de la fenêtre d'impression.");
+        return;
+      }
+
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="fr">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Fiche QR — Pr. Soutati SVT</title>
+          <style>
+            body {
+              font-family: 'Inter', Arial, sans-serif;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              min-height: 100vh;
+              margin: 0;
+              background: #ffffff;
+              color: #091b2e;
+            }
+            .card {
+              width: 380px;
+              border: 3px solid #0d9488;
+              border-radius: 24px;
+              padding: 32px 24px;
+              text-align: center;
+              box-sizing: border-box;
+            }
+            .badge {
+              display: inline-block;
+              background: #091b2e;
+              color: #5eead4;
+              font-weight: 800;
+              font-size: 15px;
+              padding: 8px 18px;
+              border-radius: 999px;
+              letter-spacing: 0.5px;
+              margin-bottom: 14px;
+            }
+            h1 {
+              font-size: 20px;
+              margin: 0 0 6px 0;
+              color: #091b2e;
+            }
+            .subtitle {
+              font-size: 14px;
+              font-weight: 700;
+              color: #0f766e;
+              margin: 0 0 22px 0;
+            }
+            .qr-box {
+              border: 1px solid #cbd5e1;
+              border-radius: 16px;
+              padding: 16px;
+              display: inline-block;
+              margin-bottom: 18px;
+            }
+            .qr-box img {
+              width: 220px;
+              height: 220px;
+              display: block;
+            }
+            .url {
+              font-size: 11px;
+              color: #64748b;
+              word-break: break-all;
+              margin-bottom: 16px;
+            }
+            .footer {
+              border-top: 1px solid #e2e8f0;
+              padding-top: 14px;
+              font-size: 14px;
+              font-weight: 700;
+              color: #091b2e;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="card">
+            <div class="badge">Pr. Soutati — SVT</div>
+            <h1>Scannez pour accéder au Quiz :</h1>
+            <p class="subtitle">La Réplication de l'ADN (2ème Bac)</p>
+            <div class="qr-box">
+              <img src="${qrDataUrl}" alt="Code QR Quiz SVT" />
+            </div>
+            <div class="url">${encodedUrl}</div>
+            <div class="footer">WhatsApp SVT : 0644500426</div>
+          </div>
+          <script>
+            window.onload = function() {
+              setTimeout(function() {
+                window.print();
+              }, 250);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWindow.document.close();
+    });
+
+    // Copier le lien avec fallback execCommand
+    copyLinkBtn.addEventListener("click", () => {
+      const textToCopy = qrUrlInput.value.trim() || window.location.href;
+      const tempInput = document.createElement("input");
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Lien copié dans le presse-papiers !");
+      } catch (err) {
+        showToast("Impossible de copier automatiquement le lien.");
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Initialisation au chargement de la page
+    window.addEventListener("DOMContentLoaded", () => {
+      initQRSection();
+    });
+  </script>
+</body>
+</html>
